@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snowflake Summit 2026 오프닝 키노트 요약</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-blue-dark: #1a8fb8;
+    --sf-navy: #0B1426;
+    --sf-navy-mid: #112240;
+    --sf-card: #162035;
+    --sf-card-light: #1d2d50;
+    --sf-text: #E8F0FE;
+    --sf-text-muted: #8BA3C7;
+    --sf-accent: #00D4B1;
+    --sf-gold: #FFB547;
+    --sf-pink: #FF6B9D;
+    --sf-green: #4CAF82;
+    --border: rgba(41,181,232,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: var(--sf-navy);
+    color: var(--sf-text);
+    line-height: 1.7;
+  }
+
+  /* ── HERO ─────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0B1426 0%, #0D2137 40%, #0A1E3A 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -150px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(41,181,232,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(41,181,232,0.15);
+    border: 1px solid rgba(41,181,232,0.4);
+    color: var(--sf-blue);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, var(--sf-blue) 60%, var(--sf-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--sf-text-muted);
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--sf-blue);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    letter-spacing: 0.5px;
+  }
+  .theme-banner {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(0,212,177,0.1), rgba(41,181,232,0.1));
+    border: 1px solid rgba(0,212,177,0.3);
+    border-radius: 12px;
+    padding: 14px 28px;
+  }
+  .theme-icon { font-size: 22px; }
+  .theme-text { font-size: 18px; font-weight: 700; color: var(--sf-accent); }
+
+  /* ── CONTAINER ─────────────────────────── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 4px; height: 28px;
+    background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent));
+    border-radius: 2px;
+  }
+  .section-desc {
+    color: var(--sf-text-muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+    padding-left: 16px;
+  }
+
+  /* ── SUMMARY CARD ──────────────────────── */
+  .summary-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--sf-blue), var(--sf-accent));
+  }
+  .summary-card p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #C9D8F0;
+    margin-bottom: 16px;
+  }
+  .summary-card p:last-child { margin-bottom: 0; }
+  .summary-card strong { color: var(--sf-blue); }
+
+  /* ── LEARNING POINTS ───────────────────── */
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .learning-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .learning-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(41,181,232,0.5);
+  }
+  .learning-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--sf-blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .learning-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .learning-quote {
+    background: rgba(41,181,232,0.08);
+    border-left: 3px solid var(--sf-blue);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--sf-blue);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .learning-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .learning-card ul li {
+    font-size: 13.5px;
+    color: #A8C0E0;
+    padding: 5px 0 5px 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .learning-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--sf-accent);
+    font-weight: 700;
+  }
+
+  /* ── 4 ELEMENTS ────────────────────────── */
+  .elements-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 700px) { .elements-wrapper { grid-template-columns: 1fr; } }
+  .element-card {
+    background: var(--sf-card);
+    border-radius: 14px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .element-card.highlight {
+    border-color: rgba(0,212,177,0.4);
+    background: linear-gradient(135deg, rgba(0,212,177,0.05), var(--sf-card));
+  }
+  .element-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .element-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--sf-text-muted);
+    margin-bottom: 6px;
+  }
+  .element-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .element-card p { font-size: 13.5px; color: #A8C0E0; line-height: 1.7; }
+  .new-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--sf-accent);
+    color: #000;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PRODUCTS ──────────────────────────── */
+  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .products-grid { grid-template-columns: 1fr; } }
+  .product-card {
+    background: var(--sf-card);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .product-card.intelligence::before { background: linear-gradient(90deg, #29B5E8, #6EC6F5); }
+  .product-card.coco::before { background: linear-gradient(90deg, #FF6B9D, #FFB547); }
+  .product-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .intelligence .product-tag { background: rgba(41,181,232,0.15); color: var(--sf-blue); }
+  .coco .product-tag { background: rgba(255,107,157,0.15); color: var(--sf-pink); }
+  .product-card h3 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .product-card .subtitle { font-size: 13px; color: var(--sf-text-muted); margin-bottom: 20px; }
+  .product-quote {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid rgba(255,255,255,0.2);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    font-style: italic;
+    color: #C9D8F0;
+    margin-bottom: 20px;
+  }
+  .metric-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .metric-chip {
+    background: rgba(41,181,232,0.1);
+    border: 1px solid rgba(41,181,232,0.25);
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .metric-chip .val {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--sf-blue);
+    display: block;
+  }
+  .metric-chip .desc { font-size: 11px; color: var(--sf-text-muted); }
+  .coco .metric-chip { background: rgba(255,107,157,0.1); border-color: rgba(255,107,157,0.25); }
+  .coco .metric-chip .val { color: var(--sf-pink); }
+  .role-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .role-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: rgba(41,181,232,0.08);
+    color: var(--sf-blue);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+  }
+  .role-table td {
+    padding: 10px 12px;
+    color: #A8C0E0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+  .role-table td:first-child { color: #fff; font-weight: 500; white-space: nowrap; }
+
+  /* ── TIMELINE / SECTIONS ───────────────── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 48px; }
+  .timeline-dot {
+    position: absolute;
+    left: -27px; top: 18px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--sf-blue);
+    border: 2px solid var(--sf-navy);
+    box-shadow: 0 0 0 3px rgba(41,181,232,0.25);
+  }
+  .timeline-card {
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .timeline-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--sf-blue), var(--sf-accent));
+    border-radius: 2px 0 0 2px;
+  }
+  .speaker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .speaker-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sf-blue-dark), var(--sf-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .speaker-info .name { font-size: 15px; font-weight: 700; color: #fff; }
+  .speaker-info .role { font-size: 12px; color: var(--sf-text-muted); }
+  .timeline-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .point-list { list-style: none; padding: 0; margin-bottom: 16px; }
+  .point-list li {
+    padding: 7px 0 7px 22px;
+    position: relative;
+    font-size: 14px;
+    color: #A8C0E0;
+    line-height: 1.6;
+  }
+  .point-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--sf-blue);
+    font-size: 12px;
+    top: 8px;
+  }
+  .point-list li strong { color: #E0EEFF; }
+  .highlight-quote {
+    background: linear-gradient(135deg, rgba(41,181,232,0.08), rgba(0,212,177,0.05));
+    border: 1px solid rgba(41,181,232,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #C9D8F0;
+    margin: 16px 0;
+    position: relative;
+  }
+  .highlight-quote::before {
+    content: '\201C';
+    font-size: 48px;
+    color: rgba(41,181,232,0.2);
+    position: absolute;
+    top: -8px; left: 12px;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .highlight-quote .quote-author {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sf-blue);
+  }
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 600px) { .results-grid { grid-template-columns: 1fr; } }
+  .result-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .result-card .company { font-size: 12px; font-weight: 700; color: var(--sf-gold); margin-bottom: 4px; }
+  .result-card .detail { font-size: 13px; color: #A8C0E0; line-height: 1.5; }
+  .result-card .detail strong { color: var(--sf-accent); }
+  .app-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .app-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: #C9D8F0;
+  }
+  .demo-steps {
+    counter-reset: steps;
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+  }
+  .demo-steps li {
+    counter-increment: steps;
+    padding: 12px 14px 12px 48px;
+    position: relative;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: #A8C0E0;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .demo-steps li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--sf-blue);
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .warning-note {
+    background: rgba(255,181,71,0.08);
+    border: 1px solid rgba(255,181,71,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--sf-gold);
+    margin-top: 14px;
+  }
+
+  /* ── ACTIONS ───────────────────────────── */
+  .actions-section {
+    background: linear-gradient(135deg, var(--sf-navy-mid), var(--sf-navy));
+    border-top: 1px solid var(--border);
+  }
+  .action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--sf-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: border-color 0.2s;
+  }
+  .action-item:hover { border-color: rgba(41,181,232,0.4); }
+  .priority-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+  .priority-high { background: rgba(76,175,130,0.2); color: var(--sf-green); }
+  .priority-mid { background: rgba(41,181,232,0.15); color: var(--sf-blue); }
+  .priority-low { background: rgba(139,163,199,0.15); color: var(--sf-text-muted); }
+  .action-text { font-size: 14.5px; color: #C9D8F0; line-height: 1.6; }
+
+  /* ── FOOTER ────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--sf-text-muted);
+    font-size: 12px;
+  }
+
+  /* ── DIVIDER ───────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 20px 40px; }
+    .hero-stats { gap: 28px; }
+    .stat-num { font-size: 28px; }
+    .container { padding: 0 16px; }
+    section { padding: 48px 0; }
+    .timeline { padding-left: 20px; }
+    .timeline-card { padding: 20px; }
+  }
+
+  /* ── VIDEO EMBED ─────────────────────────────────────── */
+  .video-embed-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 22px 0 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,212,177,0.35);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    background: #000;
+  }
+  .video-embed-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .video-timestamp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,212,177,0.12);
+    border: 1px solid rgba(0,212,177,0.3);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--sf-accent);
+    font-family: 'Inter', monospace;
+    font-weight: 600;
+    margin-bottom: 12px;
+    cursor: default;
+  }
+  /* WebVTT subtitle cue styling */
+  video::cue {
+    background: rgba(0,0,0,0.75);
+    color: #ffffff;
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    font-size: 1em;
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  video::cue(v[voice="🤖 Concierge"]) {
+    color: #00D4B1;
+  }
+  video::cue(v[voice="👤 Emmanuel"]) {
+    color: #FFD580;
+  }
+
+  /* ── SCENE CAPTURE ─────────────────────── */
+  .scene-capture {
+    width: 100%;
+    border-radius: 12px;
+    margin: 22px 0 6px;
+    border: 1px solid rgba(41,181,232,0.25);
+    display: block;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .scene-caption {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--sf-text-muted);
+    margin-bottom: 20px;
+    font-style: italic;
+    letter-spacing: 0.2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Snowflake Summit 2026 · Opening Keynote</div>
+  <h1>오프닝 키노트 요약</h1>
+  <p class="hero-sub">작성일: 2026년 6월 2일 | 영문 트랜스크립트 기반</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">20,000</span>
+      <span class="stat-label">참석자</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500</span>
+      <span class="stat-label">세션</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">700</span>
+      <span class="stat-label">연사 (350개 기업)</span>
+    </div>
+  </div>
+  <div class="theme-banner">
+    <span class="theme-icon">🤖</span>
+    <span class="theme-text">에이전틱 엔터프라이즈 시대에 오신 것을 환영합니다</span>
+  </div>
+</div>
+
+<div style="max-width:1100px; margin:0 auto; padding:0 24px 32px;">
+  <img src="screenshots/01_sridhar_opening.jpg" alt="Sridhar Ramaswamy — 오프닝 키노트" class="scene-capture">
+  <p class="scene-caption">오프닝: Sridhar Ramaswamy가 20,000명의 참석자에게 키노트를 발표</p>
+</div>
+
+<!-- OVERVIEW -->
+<section>
+  <div class="container">
+    <div class="section-title">개요</div>
+    <p class="section-desc">키노트 요약</p>
+    <div class="summary-card">
+      <p>Snowflake Summit 2026 오프닝 키노트는 <strong>에이전틱 엔터프라이즈(Agentic Enterprise)</strong> 시대의 도래를 선언했습니다 — AI가 실험 단계를 넘어 기업 운영 방식을 근본적으로 변화시키는 시대입니다.</p>
+      <p>CEO <strong>Sridhar Ramaswamy</strong>는 에이전틱 엔터프라이즈가 되기 위한 <strong>4가지 요소</strong>를 제시했습니다 — 엔터프라이즈 데이터 & 컨텍스트, AI 모델, 애플리케이션, 에이전틱 컨트롤 플레인 — 그리고 <strong>Snowflake Intelligence</strong>와 <strong>Cortex Code(CoCo)</strong>를 커맨드 센터로 소개했습니다. Accenture, Sanofi, Anthropic의 임원들이 실제 전환 사례와 AI에 대한 철학을 공유했습니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEARNING POINTS -->
+<section>
+  <div class="container">
+    <div class="section-title">핵심 시사점</div>
+    <p class="section-desc">키노트에서 전달된 8가지 핵심 메시지</p>
+    <div class="learning-grid">
+
+      <div class="learning-card">
+        <div class="learning-num">Point 01</div>
+        <h3>AI는 약속에서 실제 성과로 전환되었다</h3>
+        <div class="learning-quote">"AI는 더 이상 약속이 아닙니다. 실제 성과를, 실질적이고 구체적인 기회를 만들어내고 있습니다."</div>
+        <ul>
+          <li>수 주가 걸리던 분석이 이제 실시간으로 이루어짐 (Canva, Nestl&eacute;, Accenture 사례)</li>
+          <li>진정한 경쟁 우위는 모델 자체가 아니라 <strong>자사의 고유 데이터와 결합</strong>하는 데서 나온다</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 02</div>
+        <h3>강력한 데이터 기반 없이 AI는 작동하지 않는다</h3>
+        <div class="learning-quote">"고객의 85%가 데이터 문제를 가지고 있습니다." — Manish Sharma, Accenture</div>
+        <ul>
+          <li>AI를 적용하기 <em>전에</em> 데이터 분산, 품질, 사일로 문제를 먼저 해결해야 한다</li>
+          <li>Accenture조차 Snowflake 통합 초기에는 "수천 개의 BI 대시보드"로 끝났음 — 진정한 전환은 그 이후에 시작됐다</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 03</div>
+        <h3>신뢰는 가속기다</h3>
+        <div class="learning-quote">"신뢰는 가속기입니다." — Daniela Amodei, Anthropic</div>
+        <ul>
+          <li>보안과 거버넌스를 확립하면 오히려 AI의 전면적 도입이 <em>가속화</em>된다</li>
+          <li>더 많은 할루시네이션을 요청한 임원은 단 한 명도 없다</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 04</div>
+        <h3>비즈니스 성과와의 연결은 필수다</h3>
+        <div class="learning-quote">"비즈니스 성과에 연결되지 않는 프로젝트는 하지 마세요." — Manish Sharma</div>
+        <ul>
+          <li>매출, 매출원가(COGS), 판관비(SG&amp;A)에 연결되지 않는 AI 프로젝트는 할 가치가 없다</li>
+          <li>유럽 에너지 기업: 분석 시간 수 주 → <strong>2초</strong>, 컴퓨팅 비용 <strong>85% 절감</strong></li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 05</div>
+        <h3>모델은 상품 — 데이터가 차별화 요소다</h3>
+        <div class="learning-quote">"모델은 여러분만의 고유한 장점이 아닙니다. 경쟁사도 같은 모델을 가지고 있으니까요."</div>
+        <ul>
+          <li>경쟁사도 동일한 모델에 접근할 수 있다. 경쟁 우위는 자사의 고유 데이터와 결합할 때만 생긴다</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 06</div>
+        <h3>AI의 발전 속도는 인간의 직관을 훨씬 뛰어넘는다</h3>
+        <ul>
+          <li>스케일링 법칙이 매달, 매 분기 극적인 성능 향상을 가져온다</li>
+          <li>오늘의 한계에 맞춰 설계하지 말고 — 이상적인 미래 상태를 구상하고 역으로 설계하라</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 07</div>
+        <h3>AI 확산은 리더가 직접 사용하는 것에서 시작된다</h3>
+        <div class="learning-quote">"AI를 이해하지 못하면 설명할 수 없습니다. 설명할 수 없으면 팀의 업무 방식을 재창조할 수 없습니다." — Julie Sweet, Accenture</div>
+        <ul>
+          <li>파일럿은 항상 슬라이드에서는 좋아 보인다. 진정한 전환은 P&amp;L에 나타날 때만 지속된다</li>
+          <li>리더가 직접 소유하고 사용할 때만 AI가 조직 전체로 확산될 수 있다</li>
+        </ul>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">Point 08</div>
+        <h3>에이전틱 컨트롤 플레인은 이제 필수 새 카테고리다</h3>
+        <ul>
+          <li>컨트롤 플레인 없이는 재무, 공급망, 마케팅 에이전트가 서로 모순된 결정을 내린다</li>
+          <li>모든 에이전트를 오케스트레이션하고, 조율하고, 거버넌스하는 시스템이 필수다</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: Agentic Enterprise -->
+<section>
+  <div class="container">
+    <div class="section-title">섹션 1: 에이전틱 엔터프라이즈 비전</div>
+    <p class="section-desc">Sridhar Ramaswamy — CEO, Snowflake</p>
+
+    <h3 style="color:#fff; font-size:17px; margin-bottom:20px; font-weight:700;">에이전틱 엔터프라이즈의 4가지 요소</h3>
+    <img src="screenshots/02_4elements_framework.jpg" alt="비즈니스에 AI를 실현하라" class="scene-capture">
+    <p class="scene-caption">"MAKE AI REAL FOR YOUR BUSINESS" — Sridhar가 4요소 프레임워크를 발표</p>
+    <div class="elements-wrapper">
+      <div class="element-card">
+        <span class="element-icon">🗄️</span>
+        <div class="element-label">Element 1</div>
+        <h3>엔터프라이즈 데이터 &amp; 컨텍스트</h3>
+        <p>자사만의 고유한 컨텍스트 — 고객, 재무, 제품, 파트너 데이터. 사일로는 여전히 가장 큰 장벽. 데이터는 가장 방어 가능한 경쟁력의 해자(moat)다.</p>
+      </div>
+      <div class="element-card">
+        <span class="element-icon">🧠</span>
+        <div class="element-label">Element 2</div>
+        <h3>AI 모델</h3>
+        <p>Claude, GPT, Gemini 등. 경쟁사도 동일한 모델을 사용한다. 차별화는 자사 데이터와의 결합에서 나온다. 유즈케이스별로 적합한 모델을 선택할 수 있는 자유가 중요하다.</p>
+      </div>
+      <div class="element-card">
+        <span class="element-icon">📱</span>
+        <div class="element-label">Element 3</div>
+        <h3>애플리케이션</h3>
+        <p>Gmail, SAP, Salesforce, Zoom — 사람들이 매일 실제로 사용하는 도구들. MCP(Model Context Protocol)가 AI 연결을 단순화하지만, 엔터프라이즈에는 거버넌스가 적용된 연결이 필요하다.</p>
+      </div>
+      <div class="element-card highlight">
+        <span class="new-badge">NEW</span>
+        <span class="element-icon">🎯</span>
+        <div class="element-label">Element 4</div>
+        <h3>에이전틱 컨트롤 플레인</h3>
+        <p>데이터, 모델, 앱 전반을 조율하는 미션 컨트롤 센터 — 모든 결정과 행동이 거버넌스 하에, 신뢰할 수 있도록, 비즈니스 컨텍스트에 기반하여 이루어지도록 보장한다.</p>
+      </div>
+    </div>
+
+    <h3 style="color:#fff; font-size:17px; margin-bottom:20px; font-weight:700;">Snowflake 제품</h3>
+    <img src="screenshots/03_snowflake_intelligence_coco.jpg" alt="Snowflake Intelligence & Cortex Code" class="scene-capture">
+    <p class="scene-caption">"SNOWFLAKE INTELLIGENCE"와 "CORTEX CODE"가 무대 양쪽에 표시 — 두 핵심 제품 발표</p>
+    <div class="products-grid">
+      <div class="product-card intelligence">
+        <div class="product-tag">지식 근로자를 위한</div>
+        <h3>Snowflake Intelligence</h3>
+        <p class="subtitle">개인 업무 에이전트</p>
+        <div class="product-quote">"이제 비즈니스의 모든 사용자가 개인화된 업무 에이전트를 갖게 됩니다. 데이터에 접근하고 행동을 취할 수 있는 단일 공간입니다."</div>
+        <table class="role-table">
+          <tr><th>역할</th><th>할 수 있는 것</th></tr>
+          <tr><td>👩‍💼 HR</td><td>채용 파이프라인 접근, ATS 연동, HR 프로세스 실행</td></tr>
+          <tr><td>📊 영업 리더</td><td>예측, 리스크 추출, 미팅 준비 자료 자동 생성</td></tr>
+          <tr><td>📣 마케터</td><td>Slack, Salesforce, Google Workspace를 오가며 작업 — 복사-붙여넣기 불필요</td></tr>
+        </table>
+        <p style="font-size:13px; color:#A8C0E0; margin-top:14px;">"답을 주는 AI"에서 "답을 행동으로 전환하는 AI — 실제 업무가 이루어지는 앱 안에서"로의 진화</p>
+      </div>
+
+      <div class="product-card coco">
+        <div class="product-tag">빌더를 위한</div>
+        <h3>Cortex Code</h3>
+        <p class="subtitle">AI 코딩 에이전트 (일명 CoCo)</p>
+        <div class="product-quote">"예전에는 팀 내 전문가가 필요했던 일. 이제는 아이디어만 있으면 됩니다."</div>
+        <div class="metric-row">
+          <div class="metric-chip">
+            <span class="val">6개월 → 6일</span>
+            <span class="desc">DB 마이그레이션 완료</span>
+          </div>
+          <div class="metric-chip">
+            <span class="val">반나절</span>
+            <span class="desc">데이터 파이프라인 구축</span>
+          </div>
+          <div class="metric-chip">
+            <span class="val">점심 전에</span>
+            <span class="desc">프로덕션 앱 배포</span>
+          </div>
+        </div>
+        <p style="font-size:13px; color:#A8C0E0; margin-top:14px;">Snowflake 환경을 깊이 이해합니다 — 테이블, 역할, 보안 경계 — 빌드, 테스트, 배포, 최적화, 지속적 학습까지</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTIONS TIMELINE -->
+<section>
+  <div class="container">
+    <div class="section-title">섹션별 요약</div>
+    <p class="section-desc">각 연사 및 파트너 기업의 발표 내용</p>
+
+    <div class="timeline">
+
+      <!-- Accenture -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="speaker-row">
+            <div class="speaker-avatar">🏢</div>
+            <div class="speaker-info">
+              <div class="name">Julie Sweet / Manish Sharma</div>
+              <div class="role">Chair &amp; CEO / Chief Strategy &amp; Services Officer — Accenture</div>
+            </div>
+          </div>
+          <h3>섹션 2: Accenture — AI 전환의 실제</h3>
+          <img src="screenshots/05_manish_sharma.jpg" alt="Julie Sweet — Accenture CEO" class="scene-capture">
+          <p class="scene-caption">Julie Sweet (Chair &amp; CEO, Accenture) — "AI를 이해하지 못하면 전환을 이끌 수 없다"</p>
+          <div class="highlight-quote">
+            "AI를 이해하지 못하면 설명할 수 없습니다. 설명할 수 없으면 팀과 함께 업무 방식을 재창조할 수 없습니다."
+            <span class="quote-author">— Julie Sweet</span>
+          </div>
+          <ul class="point-list">
+            <li>AI는 사람이 이끌 때 진정한 가치를 발휘한다. 파일럿은 항상 슬라이드에서는 좋아 보인다. <strong>전환은 P&amp;L에 나타날 때만 지속된다</strong></li>
+            <li>Accenture(매출 $70B, 57개국, 75만 명, 9,000 고객)는 <strong>2개월 만에 모든 직무기술서를 재작성</strong> — 7개 C-레벨 페르소나에 걸쳐. 자사가 먼저 Customer Zero로 나섬</li>
+            <li>Snowflake를 엔터프라이즈 데이터 기반으로 채택. <strong>고객의 85%가 데이터 문제를 가지고 있음</strong>. AI를 추가하기 전에 기반을 먼저 정비해야 한다</li>
+          </ul>
+          <div class="results-grid">
+            <div class="result-card">
+              <div class="company">🇪🇺 유럽 에너지 기업</div>
+              <div class="detail">분석 쿼리: 수 주 → <strong>2초</strong><br>컴퓨팅 비용: <strong>85% 절감</strong></div>
+            </div>
+            <div class="result-card">
+              <div class="company">🏭 미국 제조업 고객</div>
+              <div class="detail">모든 회의에서 데이터 정확성을 놓고 논쟁하던 첫 30분을 제거. <strong>단일 데이터 플랫폼</strong>으로 의사결정 속도 극적 향상</div>
+            </div>
+          </div>
+          <img src="screenshots/06_customer_results.jpg" alt="Manish Sharma 파이어사이드 챗" class="scene-capture">
+          <p class="scene-caption">Manish Sharma (CSSO, Accenture) × Sridhar — 고객 성과에 대한 파이어사이드 챗</p>
+          <div class="highlight-quote" style="margin-top:16px;">
+            "우리는 고객이 더 많은 돈을 벌거나 더 적은 돈을 쓰도록 도울 때 성공합니다."
+            <span class="quote-author">— Manish Sharma</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Natoma -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--sf-accent);"></div>
+        <div class="timeline-card">
+          <div class="speaker-row">
+            <div class="speaker-avatar" style="background:linear-gradient(135deg,#00D4B1,#29B5E8);">📣</div>
+            <div class="speaker-info">
+              <div class="name">Sridhar Ramaswamy</div>
+              <div class="role">CEO — Snowflake</div>
+            </div>
+          </div>
+          <h3>섹션 3: MCP &amp; Natoma 인수 발표</h3>
+          <ul class="point-list">
+            <li>엔터프라이즈에는 "연결만으로는 부족합니다." 안전하고 거버넌스가 적용된 연결이 필요하다</li>
+            <li><strong>Natoma 인수 의향 발표</strong> (공식 트랜스크립트 <code>[00:32:48]</code>에서 확인) — MCP 기반 연결을 Snowflake에 네이티브로 통합</li>
+            <li>모든 AI 에이전트 행동은 <strong>Snowflake의 접근 제어 및 거버넌스 프레임워크</strong> 하에 관리됨</li>
+            <li>Human-in-the-loop 승인이 기본 내장. Snowflake의 거버넌스가 모든 AI 기반 행동에 확장됨</li>
+          </ul>
+          <p style="font-size:13px; color:#A8C0E0; margin-bottom:8px; margin-top:16px;">지원 애플리케이션:</p>
+          <div class="app-chips">
+            <span class="app-chip">Google Drive</span>
+            <span class="app-chip">Gmail</span>
+            <span class="app-chip">Zoom</span>
+            <span class="app-chip">Jira</span>
+            <span class="app-chip">Slack</span>
+            <span class="app-chip">GitHub</span>
+            <span class="app-chip">Microsoft 365</span>
+          </div>
+          <img src="screenshots/07_natoma_mcp_announcement.jpg" alt="Natoma MCP 인수 발표" class="scene-capture">
+          <p class="scene-caption">Sridhar가 Natoma 인수 의향을 발표 — MCP 기반 엔터프라이즈 연결을 Snowflake에 네이티브 통합</p>
+        </div>
+      </div>
+
+      <!-- Sanofi -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--sf-gold);"></div>
+        <div class="timeline-card">
+          <div class="speaker-row">
+            <div class="speaker-avatar" style="background:linear-gradient(135deg,#FFB547,#FF6B9D);">💊</div>
+            <div class="speaker-info">
+              <div class="name">Emmanuel Trenard</div>
+              <div class="role">EVP &amp; Chief Digital Officer — Sanofi</div>
+            </div>
+          </div>
+          <h3>섹션 4: Sanofi — 제약 산업 전환 &amp; 라이브 데모</h3>
+          <img src="screenshots/08_sanofi_emmanuel_renard.jpg" alt="Sanofi 섹션" class="scene-capture">
+          <p class="scene-caption">Sanofi 섹션 — Emmanuel Trenard (EVP &amp; CDO, Sanofi) 무대 위</p>
+          <ul class="point-list">
+            <li>5년 전(GPT 이전)부터 Snowflake 데이터 통합 시작. 초기에는 여러 데이터 레이크가 있었으나 — 사실상 조직 전체에 흩어진 데이터 덤프에 불과했음</li>
+            <li>Snowflake 통합 이후에도 "수천 개의 Power BI 대시보드"로 끝남. 데이터의 진정한 힘은 활용되지 못했음</li>
+            <li><strong>전환점:</strong> Elementum과 협력하여 <strong>데이터 레이크 위에 직접 AI 워크플로우를 구축</strong>, SaaS 시스템에 대한 의존도 제거</li>
+            <li>조달(연간 ~€180억), IT 지원, HR, 영업 등에 전용 에이전트 워크플로우 설계</li>
+          </ul>
+          <p style="font-size:14px; font-weight:700; color:#fff; margin:20px 0 8px;">🎬 라이브 데모 (Sanofi AI Concierge) — 프로덕션 시스템에서 실행</p>
+          <p style="font-size:13px; color:var(--sf-text-muted); margin-bottom:4px;">시나리오: 제약 영업 담당자가 의사 방문 직전에 휴대폰으로 AI 컨시어지를 사용</p>
+          <ol class="demo-steps">
+            <li>"Hannah Clevenger 선생님을 만나러 가는 중입니다. 사전 방문 계획을 꺼내 주세요."</li>
+            <li>AI가 의사의 전략적 중요도, 전문 분야(호산구성 식도염), 처방 행동, 주의가 필요한 환자 정보를 즉시 표시</li>
+            <li>첫 방문을 위한 아이스브레이커 주제 자동 제안</li>
+            <li>"이 계획을 내 이메일로 보내줘" → 무대 위에서 실제 이메일 주소로 즉시 전송됨</li>
+          </ol>
+          <div class="video-timestamp-badge">
+            ▶️&nbsp;라이브 데모 녹화&nbsp;·&nbsp;44:31–46:02&nbsp;·&nbsp;음성 포함
+          </div>
+          <video
+            src="screenshots/sanofi_demo_clip.webm"
+            controls
+            preload="metadata"
+            style="width:100%; border-radius:12px; margin:22px 0 6px; border:1px solid rgba(0,212,177,0.35); box-shadow:0 4px 24px rgba(0,212,177,0.15);">
+            <track src="data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDEuMDAwCjx2IPCfkaQgRW1tYW51ZWw+Q29uY2llcmdlIGZvciBGaWVsZC4KCjIKMDA6MDA6MDEuMDAwIC0tPiAwMDowMDowNS4wMDAKPHYg8J+RpCBFbW1hbnVlbD5IZXksIENvbmNpZXJnZS4gSSdtIG9uIG15IHdheSB0byBzZWUgRHIuIEhhbm5haCBDbGV2ZW5nZXIuCgozCjAwOjAwOjA1LjAwMCAtLT4gMDA6MDA6MTAuMDAwCjx2IPCfkaQgRW1tYW51ZWw+Q2FuIHlvdSBoZWxwIG1lIHB1bGwgdGhlIHByZS1jYWxsIHBsYW4sIHBsZWFzZT8KCjQKMDA6MDA6MTAuMDAwIC0tPiAwMDowMDoxMi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+T25lIHNlYy4KCjUKMDA6MDA6MTIuMDAwIC0tPiAwMDowMDoxNS4wMDAKPHYg8J+kliBDb25jaWVyZ2U+SSd2ZSBnb3QgeW91ciBwcmUtY2FsbCBwbGFuIGZvciBEci4gSGFubmFoIENsZXZlbmdlci4KCjYKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS4wMDAKPHYg8J+kliBDb25jaWVyZ2U+U2hlJ3Mgc3RyYXRlZ2ljYWxseSBpbXBvcnRhbnQgZm9yIER1cGl4ZW50IGluIGdhc3Ryb2VudGVyb2xvZ3ksCgo3CjAwOjAwOjE5LjAwMCAtLT4gMDA6MDA6MjEuMDAwCjx2IPCfpJYgQ29uY2llcmdlPmZvY3VzaW5nIG9uIGVvc2lub3BoaWxpYyBlc29waGFnaXRpcy4KCjgKMDA6MDA6MjEuMDAwIC0tPiAwMDowMDoyNi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+VGhlIGJpZ2dlc3Qgb3Bwb3J0dW5pdHkgaXMgZGlzY3Vzc2luZyBwYXRpZW50cyB3aG8gYXJlIHN0aWxsIG9uIGhpZ2ggc3Rlcm9pZCB1c2UsCgo5CjAwOjAwOjI2LjAwMCAtLT4gMDA6MDA6MzAuMDAwCjx2IPCfpJYgQ29uY2llcmdlPnBhcnRpY3VsYXJseSBvbmUgcGF0aWVudCB3aG8gaGFzIGJlZW4gZmxhZ2dlZCBhcyBuZWVkaW5nIGF0dGVudGlvbi4KCjEwCjAwOjAwOjMwLjAwMCAtLT4gMDA6MDA6MzIuMDAwCjx2IPCfpJYgQ29uY2llcmdlPllvdSBtYXkgZmFjZSBwdXNoYmFjayBpZiBzaGUgZmVlbHMgY29tZm9ydGFibGUtCgoxMQowMDowMDozMi4wMDAgLS0+IDAwOjAwOjM3LjAwMAo8diDwn5GkIEVtbWFudWVsPkNhbiB5b3UgdGVsbCBtZSBob3cgbWFueSBwYXRpZW50cyBzaGUgaGFzIG9uIER1cGl4ZW50IHRvZGF5PwoKMTIKMDA6MDA6MzcuMDAwIC0tPiAwMDowMDo0MS4wMDAKPHYg8J+kliBDb25jaWVyZ2U+Q3VycmVudGx5LCBEci4gQ2xldmVuZ2VyIGhhcyBpbml0aWF0ZWQgb25lIHBhdGllbnQgb24gRHVwaXhlbnQgaW4gSmFudWFyeQoKMTMKMDA6MDA6NDEuMDAwIC0tPiAwMDowMDo0Mi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+MjAyNi4KCjE0CjAwOjAwOjQyLjAwMCAtLT4gMDA6MDA6NDMuMDAwCjx2IPCfkaQgRW1tYW51ZWw+T2gsIHRoYXQncyB2ZXJ5IHJlY2VudC4KCjE1CjAwOjAwOjQzLjAwMCAtLT4gMDA6MDA6NDYuMDAwCjx2IPCfpJYgQ29uY2llcmdlPldoaWNoIG1hcmtzIHRoZSBwcmFjLi4uCgoxNgowMDowMDo0Ni4wMDAgLS0+IDAwOjAwOjUwLjAwMAo8diDwn6SWIENvbmNpZXJnZT5ZZXMsIGl0IGluZGljYXRlcyByZWNlbnQgYWN0aXZpdHkgYW5kIHBvdGVudGlhbCBvcGVubmVzcyB0byBhZHZhbmNpbmcKCjE3CjAwOjAwOjUwLjAwMCAtLT4gMDA6MDA6NTIuMDAwCjx2IPCfpJYgQ29uY2llcmdlPnRoZXJhcHkuIFdvdWxkIHlvdSBsaWtlIHRvIGtub3cgbW9yZSBhYm91dCB0aGUgcGF0aWVudCBkZW1vZ3JhcGhpYyBvciBlbWFpbC0KCjE4CjAwOjAwOjUzLjAwMCAtLT4gMDA6MDE6MDIuMDAwCjx2IPCfkaQgRW1tYW51ZWw+Tm8sIEkgbmVlZCBzb21lIGhlbHAuIEknbSBhYm91dCB0byB3YWxrIGFuZCBtZWV0IGhlciBmYWNlLXRvLWZhY2UgZm9yIHRoZSBmaXJzdCB0aW1lLiBXaGF0IHdvdWxkIGJlIGEgZ29vZCBpY2VicmVha2VyPwoKMTkKMDA6MDE6MDIuMDAwIC0tPiAwMDowMToxMi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+QSBnb29kIGljZWJyZWFrZXIgY291bGQgYmUgYXNraW5nIERyLiBDbGV2ZW5nZXIgaG93IHNoZSdzIGJlZW4gYXBwcm9hY2hpbmcgZW9zaW5vcGhpbGljIGVzb3BoYWdpdGlzIHRyZWF0bWVudCB3aXRoIGhlciBwYXRpZW50cyByZWNlbnRseS4KCjIwCjAwOjAxOjEyLjAwMCAtLT4gMDA6MDE6MTYuMDAwCjx2IPCfpJYgQ29uY2llcmdlPkl0IHNob3dzIHlvdXIgaW50ZXJlc3QgaW4gaGVyIGV4cGVyaWVuY2UgYW5kIG9wZW5zIHVwIHRoZSBjb252ZXJzYXRpb24gbmF0dXJhbGx5LiBXb3VsZCB5b3UgbGlrZSBtb3JlIHRpcHM/CgoyMQowMDowMToxNi4wMDAgLS0+IDAwOjAxOjI1LjAwMAo8diDwn5GkIEVtbWFudWVsPk5vLCBJIHRoaW5rIHlvdSBnYXZlIG1lIHRoZSBjb25maWRlbmNlIHRoYXQgSSBuZWVkZWQuIENhbiB5b3UgZW1haWwgdGhhdCB0byBtZT8KCjIyCjAwOjAxOjI1LjAwMCAtLT4gMDA6MDE6MjkuMDAwCjx2IPCfpJYgQ29uY2llcmdlPlByZXBhcmluZyB0aGF0IGZvciB5b3Ugbm93IHdpdGggdGhlIGVtYWlsIEkgaGF2ZSBmb3IgeW91IG9uIGZpbGUuCgoyMwowMDowMToyOS4wMDAgLS0+IDAwOjAxOjMxLjAwMAo8diDwn6SWIENvbmNpZXJnZT5JJ3ZlIGVtYWlsZWQgdGhlIHBsYW4gdG8geW91LgoKMjQKMDA6MDE6MzEuMDAwIC0tPiAwMDowMTozMi4wMDAKPHYg8J+RpCBFbW1hbnVlbD5UaGFuayB5b3UuIFdpc2ggbWUgbHVjay4K" kind="subtitles" srclang="en" label="English" default>
+            <track src="data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDEuMDAwCjx2IPCfkaQgRW1tYW51ZWw+44Kz44Oz44K344Kn44Or44K444OlIOODleOCqeODvCDjg5XjgqPjg7zjg6vjg4kKCjIKMDA6MDA6MDEuMDAwIC0tPiAwMDowMDowNS4wMDAKPHYg8J+RpCBFbW1hbnVlbD7jga3jgYjjgIHjgrPjg7Pjgrfjgqfjg6vjgrjjg6XjgIJIYW5uYWggQ2xldmVuZ2Vy5YWI55Sf44Gr5Lya44GE44Gr6KGM44GP44Go44GT44KN44Gn44GZ44CCCgozCjAwOjAwOjA1LjAwMCAtLT4gMDA6MDA6MTAuMDAwCjx2IPCfkaQgRW1tYW51ZWw+44OX44Os44Kz44O844Or44OX44Op44Oz44KS5Ye644GX44Gm44KC44KJ44GI44G+44GZ44GL77yfCgo0CjAwOjAwOjEwLjAwMCAtLT4gMDA6MDA6MTIuMDAwCjx2IPCfpJYgQ29uY2llcmdlPuWwkeOAheOBiuW+heOBoeOBj+OBoOOBleOBhOOAggoKNQowMDowMDoxMi4wMDAgLS0+IDAwOjAwOjE1LjAwMAo8diDwn6SWIENvbmNpZXJnZT5IYW5uYWggQ2xldmVuZ2Vy5YWI55Sf44Gu44OX44Os44Kz44O844Or44OX44Op44Oz44KS44GU55So5oSP44GX44G+44GX44Gf44CCCgo2CjAwOjAwOjE1LjAwMCAtLT4gMDA6MDA6MTkuMDAwCjx2IPCfpJYgQ29uY2llcmdlPuWFiOeUn+OBr+a2iOWMluWZqOWGheenkeOBp0R1cGl4ZW5044Gr44Go44Gj44Gm5oim55Wl55qE44Gr6YeN6KaB44Gq5Yy75bir44Gn44CBCgo3CjAwOjAwOjE5LjAwMCAtLT4gMDA6MDA6MjEuMDAwCjx2IPCfpJYgQ29uY2llcmdlPuWlvemFuOeQg+aAp+mjn+mBk+eCjuOCkuWwgumWgOOBqOOBl+OBpuOBhOOBvuOBmeOAggoKOAowMDowMDoyMS4wMDAgLS0+IDAwOjAwOjI2LjAwMAo8diDwn6SWIENvbmNpZXJnZT7mnIDlpKfjga7mqZ/kvJrjga/jgIHjgYTjgb7jgaDjgavpq5jnlKjph4/jgrnjg4bjg63jgqTjg4njgpLkvb/nlKjkuK3jga7mgqPogIXjgZXjgpPjga7orbDoq5bjgafjgZnjgIIKCjkKMDA6MDA6MjYuMDAwIC0tPiAwMDowMDozMC4wMDAKPHYg8J+kliBDb25jaWVyZ2U+54m544Gr44CB6KaB5rOo5oSP44OV44Op44Kw44GM56uL44Gj44Gm44GE44KL5oKj6ICF44GV44KT44GMMeWQjeOBhOOBvuOBmeOAggoKMTAKMDA6MDA6MzAuMDAwIC0tPiAwMDowMDozMi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+5YWI55Sf44GM54++54q244Gr5rqA6Laz44GX44Gm44GE44KL44Go5Y+N6KuW44KS5Y+X44GR44KL5Y+v6IO95oCn44GM44GC44KK44G+44GZ44CCCgoxMQowMDowMDozMi4wMDAgLS0+IDAwOjAwOjM3LjAwMAo8diDwn5GkIEVtbWFudWVsPuS7iuaXpeaZgueCueOBp0R1cGl4ZW5044KS5Yem5pa55Lit44Gu5oKj6ICF5pWw44KS5pWZ44GI44Gm44KC44KJ44GI44G+44GZ44GL77yfCgoxMgowMDowMDozNy4wMDAgLS0+IDAwOjAwOjQxLjAwMAo8diDwn6SWIENvbmNpZXJnZT7nj77lnKjjgIFDbGV2ZW5nZXLlhYjnlJ/jga8yMDI25bm0MeaciOOBqwoKMTMKMDA6MDA6NDEuMDAwIC0tPiAwMDowMDo0Mi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+RHVwaXhlbnTjgpLplovlp4vjgZfjgZ/mgqPogIXjgZXjgpPjgYwx5ZCN44GE44G+44GZ44CCCgoxNAowMDowMDo0Mi4wMDAgLS0+IDAwOjAwOjQzLjAwMAo8diDwn5GkIEVtbWFudWVsPuOBneOCjOOBr+OBlOOBj+acgOi/keOBp+OBmeOBreOAggoKMTUKMDA6MDA6NDMuMDAwIC0tPiAwMDowMDo0Ni4wMDAKPHYg8J+kliBDb25jaWVyZ2U+44Gd44KM44Gv4oCmCgoxNgowMDowMDo0Ni4wMDAgLS0+IDAwOjAwOjUwLjAwMAo8diDwn6SWIENvbmNpZXJnZT7jga/jgYTjgIHmnIDov5Hjga7mtLvli5XjgajmsrvnmYLjgpLpgLLjgoHjgovmhI/mrLLjgpLnpLrjgZfjgabjgYTjgb7jgZnjgIIKCjE3CjAwOjAwOjUwLjAwMCAtLT4gMDA6MDA6NTIuMDAwCjx2IPCfpJYgQ29uY2llcmdlPuaCo+iAheOBleOCk+OBruWxnuaAp+OChOODoeODvOODq+OBq+OBpOOBhOOBpuOCguOBo+OBqOefpeOCiuOBn+OBhOOBp+OBmeOBi++8nwoKMTgKMDA6MDA6NTMuMDAwIC0tPiAwMDowMTowMi4wMDAKPHYg8J+RpCBFbW1hbnVlbD7jgYTjgoTjgIHjgaHjgofjgaPjgajliqnjgZHjgYzlv4XopoHjgafjgZnjgILjgZPjgozjgYvjgonnm7TmjqXkvJrjgYTjgavooYzjgY/jgajjgZPjgo3jgafjgIHoia/jgYTjgqLjgqTjgrnjg5bjg6zjgqTjgqvjg7zjgpLmlZnjgYjjgabjgoLjgonjgYjjgb7jgZnjgYvvvJ8KCjE5CjAwOjAxOjAyLjAwMCAtLT4gMDA6MDE6MTIuMDAwCjx2IPCfpJYgQ29uY2llcmdlPuiJr+OBhOOCouOCpOOCueODluODrOOCpOOCq+ODvOOBr+OAgUNsZXZlbmdlcuWFiOeUn+OBjOacgOi/keaCo+iAheOBleOCk+OBruWlvemFuOeQg+aAp+mjn+mBk+eCjuayu+eZguOBq+OBqeOBhuWPluOCiue1hOOCk+OBp+OBhOOCi+OBi+iBnuOBj+OBk+OBqOOBp+OBmeOAggoKMjAKMDA6MDE6MTIuMDAwIC0tPiAwMDowMToxNi4wMDAKPHYg8J+kliBDb25jaWVyZ2U+5YWI55Sf44Gu57WM6aiT44G444Gu6Zai5b+D44KS56S644GX44CB6Ieq54S244Gr5Lya6Kmx44GM5bqD44GM44KK44G+44GZ44CC44GV44KJ44Gr44OS44Oz44OI44GM5b+F6KaB44Gn44GZ44GL77yfCgoyMQowMDowMToxNi4wMDAgLS0+IDAwOjAxOjI1LjAwMAo8diDwn5GkIEVtbWFudWVsPuOBhOOChOOAgeW/heimgeOBquiHquS/oeOCkuOCguOCieOBhOOBvuOBl+OBn+OAguOBneOCjOOCkuODoeODvOODq+OBp+mAgeOBo+OBpuOCguOCieOBiOOBvuOBmeOBi++8nwoKMjIKMDA6MDE6MjUuMDAwIC0tPiAwMDowMToyOS4wMDAKPHYg8J+kliBDb25jaWVyZ2U+5omL5oyB44Gh44Gu44Oh44O844Or44Ki44OJ44Os44K544Gr5LuK44GZ44GQ5rqW5YKZ44GX44G+44GZ44CCCgoyMwowMDowMToyOS4wMDAgLS0+IDAwOjAxOjMxLjAwMAo8diDwn6SWIENvbmNpZXJnZT7jg5fjg6njg7PjgpLjg6Hjg7zjg6vjgafpgIHkv6HjgZfjgb7jgZfjgZ/jgIIKCjI0CjAwOjAxOjMxLjAwMCAtLT4gMDA6MDE6MzIuMDAwCjx2IPCfkaQgRW1tYW51ZWw+44GC44KK44GM44Go44GG44CC44GG44G+44GP44GE44GP44Go44GE44GE44Gq44CC" kind="subtitles" srclang="ja" label="日本語">
+            비디오를 지원하지 않는 브라우저입니다.
+          </video>
+          <script>
+(function(){
+  var v = document.currentScript.previousElementSibling;
+  while(v && v.tagName !== "VIDEO") v = v.previousElementSibling;
+  if(!v) return;
+  function enableTracks(){
+    var tracks = v.textTracks;
+    if(!tracks || tracks.length === 0){ setTimeout(enableTracks, 200); return; }
+    for(var i=0;i<tracks.length;i++){
+      tracks[i].mode = (tracks[i].language === "en") ? "showing" : "disabled";
+    }
+  }
+  v.addEventListener("loadedmetadata", enableTracks);
+  enableTracks();
+})();
+</script>
+<p class="scene-caption">🎬 라이브 데모 (Sanofi AI Concierge) — 음성 포함 녹화 클립 (~91초) · 프로덕션 실행 · Dr. Clevenger를 위한 사전방문 계획부터 이메일 전송까지</p>
+          <div class="highlight-quote" style="margin-top:16px;">
+            &ldquo;컨시어지가 나보다 전문 용어를 더 잘 알고 있더군요.&rdquo;
+            <span class="quote-author">— Sridhar (데모 후 코멘트)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anthropic -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--sf-pink);"></div>
+        <div class="timeline-card">
+          <div class="speaker-row">
+            <div class="speaker-avatar" style="background:linear-gradient(135deg,#FF6B9D,#9B59B6);">⚗️</div>
+            <div class="speaker-info">
+              <div class="name">Daniela Amodei</div>
+              <div class="role">President &amp; Co-Founder — Anthropic</div>
+            </div>
+          </div>
+          <h3>섹션 5: Anthropic — AI의 미래 &amp; 신뢰의 철학</h3>
+          <div class="highlight-quote" style="margin-bottom:16px;">
+            무대에 오르기 전, Sridhar가 "오늘의 놀라운 소식에 축하드립니다"라고 말했다. Daniela는 "무슨 말씀인지 모르겠네요"라고 회피 — Anthropic 관련 중대 발표가 있었음을 시사
+          </div>
+          <ul class="point-list">
+            <li>5년 전에는 LLM을 일상 업무에 사용하는 기업이 0곳 → 오늘날 모든 산업이 AI를 전략적 핵심으로 취급</li>
+            <li>AI 능력 향상 속도는 "Anthropic 내부에서도 완전히 내재화하는 것이 불가능할 정도"</li>
+            <li>기업에 대한 조언: 오늘의 모델 한계에 얽매이지 말고 — <strong>이상적인 미래 상태에서 역으로 설계하라</strong></li>
+          </ul>
+          <div class="highlight-quote">
+            "신뢰는 가속기입니다. 더 빨리 나아갈 수 있게 해줍니다."
+            <span class="quote-author">— Daniela Amodei</span>
+          </div>
+          <ul class="point-list">
+            <li>안전성 보장은 고객 신뢰를 구축하고, 이는 다시 AI의 전면적 도입을 가속화한다</li>
+            <li>Neeva 시절부터 이어진 파트너십. Cortex Analyst의 "정밀도 vs. 재현율" 논쟁에 뿌리를 둔 공유 철학: <em>"답해서는 안 되는 질문에 답하지 않는 것 — 그것이 신뢰를 구축하는 방법입니다."</em></li>
+            <li><strong>Block(구 Square)</strong>: Snowflake를 데이터 플랫폼으로 + Anthropic의 <strong>Claude Code</strong> — 엔지니어링 팀이 실시간 사기 탐지 및 결제 처리 인사이트 달성</li>
+            <li>Anthropic 성장: 5년 전 15명 → 현재 3,500명. 핵심 가치와 문화를 지키는 것이 리더십의 최우선 과제로 남아있음</li>
+          </ul>
+          <img src="screenshots/11_closing_agentic_enterprise.jpg" alt="Daniela Amodei & Sridhar 파이어사이드 챗" class="scene-capture">
+          <p class="scene-caption">Daniela Amodei (President &amp; Co-Founder, Anthropic) × Sridhar — 파이어사이드 챗</p>
+        </div>
+      </div>
+
+      <!-- Closing -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="speaker-row">
+            <div class="speaker-avatar">🎤</div>
+            <div class="speaker-info">
+              <div class="name">Sridhar Ramaswamy</div>
+              <div class="role">CEO — Snowflake</div>
+            </div>
+          </div>
+          <h3>섹션 6: 클로징</h3>
+          <ul class="point-list">
+            <li>모든 조직이 이제 데이터, 모델, 애플리케이션을 통합하여 조율된 에이전틱 행동을 이끌어낼 수 있다</li>
+            <li>Snowflake는 거버넌스, 컴플라이언스, 보안을 유지하면서 엔터프라이즈 데이터에 AI를 적용할 수 있는 곳</li>
+            <li>실험 → 프로덕션 → 진정한 전환으로의 여정을 가속화</li>
+          </ul>
+          <div class="highlight-quote" style="margin-top:16px;">
+            "이 자리에 있는 모든 조직 앞에 놓인 기회는 <strong>거대</strong>합니다. 점진적인 것이 아닙니다. <strong>변혁적</strong>인 것입니다."
+            <span class="quote-author">— Sridhar Ramaswamy</span>
+          </div>
+          <div class="highlight-quote" style="margin-top:8px; font-size:16px; font-weight:700; font-style:normal; text-align:center; color:var(--sf-accent);">
+            "어떤 AI 모델이든, 어떤 AI 에이전트든 — 이미 거버넌스 하에, 이미 여러분의 것입니다."<br>
+            "에이전틱 엔터프라이즈에 오신 것을 환영합니다."
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTIONS -->
+<section class="actions-section">
+  <div class="container">
+    <div class="section-title">권장 후속 조치</div>
+    <p class="section-desc">오늘부터 시작할 수 있는 우선순위 액션</p>
+    <div class="action-list">
+      <div class="action-item">
+        <span class="priority-badge priority-high">최우선</span>
+        <span class="action-text">분산된 데이터를 Snowflake로 통합 — 이 기반 작업은 AI보다 먼저 이루어져야 한다</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-high">최우선</span>
+        <span class="action-text">모든 AI 프로젝트를 비즈니스 성과에 직접 연결 — 매출, 매출원가(COGS), 판관비(SG&amp;A)</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-mid">권장</span>
+        <span class="action-text">Snowflake Intelligence 또는 CoCo로 구체적인 비즈니스 유즈케이스 하나를 실행</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-mid">권장</span>
+        <span class="action-text">MCP 연동 시나리오 탐색 (Google Workspace, Slack, Salesforce 등)</span>
+      </div>
+      <div class="action-item">
+        <span class="priority-badge priority-low">향후</span>
+        <span class="action-text">오늘의 모델 한계에 얽매이지 말고 — 이상적인 미래 상태에서 역으로 설계하라</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Snowflake Summit 2026 오프닝 키노트 요약 &nbsp;|&nbsp; 작성일: 2026년 6월 2일</p>
+</footer>
+
+</body>
+</html>
